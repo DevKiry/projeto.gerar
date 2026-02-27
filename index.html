@@ -1,0 +1,1212 @@
+
+Projeto social · HTML
+Copiar
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projeto Prato Cheio — Escola Sem Desperdício</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #2D6A4F;
+    --green-light: #52B788;
+    --green-pale: #B7E4C7;
+    --orange: #E76F51;
+    --orange-light: #F4A261;
+    --yellow: #E9C46A;
+    --cream: #FAF7F2;
+    --dark: #1A1A2E;
+    --text: #2C3E50;
+    --ods1: #E5243B;
+    --ods2: #DDA63A;
+    --ods12: #BF8B2E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1rem 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(250,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(45,106,79,0.12);
+    transition: all 0.3s;
+  }
+
+  .nav-logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--green);
+    letter-spacing: -0.5px;
+  }
+
+  .nav-logo span { color: var(--orange); }
+
+  nav ul {
+    list-style: none;
+    display: flex; gap: 2rem;
+  }
+
+  nav ul a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  nav ul a:hover { color: var(--green); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6rem 4rem 4rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, rgba(82,183,136,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px; left: -100px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(231,111,81,0.1) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .hero-tag {
+    display: inline-block;
+    background: var(--green-pale);
+    color: var(--green);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(3rem, 5vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--dark);
+    margin-bottom: 1.5rem;
+    font-weight: 900;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--green);
+  }
+
+  .hero p {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: #555;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+
+  .btn {
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    cursor: pointer;
+    border: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: white;
+    box-shadow: 0 8px 24px rgba(45,106,79,0.3);
+  }
+
+  .btn-primary:hover {
+    background: #1e5038;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(45,106,79,0.4);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--green);
+    border: 2px solid var(--green);
+  }
+
+  .btn-outline:hover {
+    background: var(--green);
+    color: white;
+  }
+
+  /* HERO VISUAL */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .hero-circle {
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #B7E4C7 0%, #52B788 50%, #2D6A4F 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 8rem;
+    position: relative;
+    animation: float 6s ease-in-out infinite;
+    box-shadow: 0 40px 80px rgba(45,106,79,0.25);
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  .stat-card {
+    position: absolute;
+    background: white;
+    border-radius: 16px;
+    padding: 1rem 1.2rem;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+    min-width: 140px;
+    animation: float2 5s ease-in-out infinite;
+  }
+
+  @keyframes float2 {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(1deg); }
+  }
+
+  .stat-card:nth-child(2) { top: 20px; right: -10px; animation-delay: -2s; }
+  .stat-card:nth-child(3) { bottom: 60px; left: -20px; animation-delay: -4s; }
+
+  .stat-card .num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--orange);
+    display: block;
+  }
+
+  .stat-card .label {
+    font-size: 0.72rem;
+    color: #888;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  /* SECTION STYLES */
+  section { padding: 6rem 4rem; }
+
+  .section-tag {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 0.8rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-title em { font-style: italic; color: var(--green); }
+
+  .section-intro {
+    font-size: 1.05rem;
+    color: #666;
+    line-height: 1.7;
+    max-width: 620px;
+    margin-bottom: 3rem;
+  }
+
+  /* PROBLEMA */
+  #problema {
+    background: var(--dark);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #problema::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2352B788' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  #problema .section-tag { color: var(--green-light); }
+  #problema .section-title { color: white; }
+  #problema .section-intro { color: rgba(255,255,255,0.6); }
+
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .stat-box {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-box::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 3px;
+    background: linear-gradient(90deg, var(--green-light), var(--orange));
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .stat-box:hover { background: rgba(255,255,255,0.08); transform: translateY(-4px); }
+  .stat-box:hover::before { opacity: 1; }
+
+  .stat-box .big-num {
+    font-family: 'Fraunces', serif;
+    font-size: 3.5rem;
+    font-weight: 900;
+    color: var(--green-light);
+    line-height: 1;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .stat-box p { color: rgba(255,255,255,0.7); font-size: 0.95rem; line-height: 1.6; }
+
+  /* DESPERDICIO */
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .card-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .card-item {
+    background: white;
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    border: 1px solid rgba(0,0,0,0.05);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .card-item:hover {
+    transform: translateX(6px);
+    box-shadow: 0 8px 30px rgba(45,106,79,0.12);
+    border-color: var(--green-pale);
+  }
+
+  .card-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+
+  .card-icon.green { background: var(--green-pale); }
+  .card-icon.orange { background: #FDE8DF; }
+  .card-icon.yellow { background: #FDF5DC; }
+
+  .card-item h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.05rem;
+    margin-bottom: 0.3rem;
+    color: var(--dark);
+  }
+
+  .card-item p { font-size: 0.88rem; color: #777; line-height: 1.5; }
+
+  /* INFOGRAPHIC */
+  .infographic {
+    background: linear-gradient(135deg, var(--green) 0%, #1e5038 100%);
+    border-radius: 28px;
+    padding: 2.5rem;
+    color: white;
+    position: sticky;
+    top: 100px;
+  }
+
+  .infographic h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+  }
+
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .pipe-step {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 0;
+    position: relative;
+  }
+
+  .pipe-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 20px;
+    bottom: -8px;
+    width: 2px;
+    height: 16px;
+    background: rgba(255,255,255,0.3);
+  }
+
+  .pipe-dot {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    border: 2px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .pipe-step p { font-size: 0.88rem; line-height: 1.4; opacity: 0.9; }
+  .pipe-step strong { display: block; font-size: 0.95rem; margin-bottom: 2px; }
+
+  /* FAMILIAS */
+  #familias {
+    background: linear-gradient(180deg, #fff 0%, var(--cream) 100%);
+  }
+
+  .action-cards {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .action-card {
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .action-card::before {
+    content: attr(data-emoji);
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    font-size: 5rem;
+    opacity: 0.1;
+    transform: rotate(15deg);
+  }
+
+  .action-card:hover { transform: translateY(-6px); }
+  .action-card.c1 { background: #E8F5E9; border: 2px solid #A5D6A7; }
+  .action-card.c2 { background: #FFF3E0; border: 2px solid #FFCC80; }
+  .action-card.c3 { background: #FCE4EC; border: 2px solid #F48FB1; }
+  .action-card.c4 { background: #E3F2FD; border: 2px solid #90CAF9; }
+
+  .action-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+
+  .action-card p { font-size: 0.88rem; color: #555; line-height: 1.6; }
+  .action-card .emoji { font-size: 2rem; display: block; margin-bottom: 1rem; }
+
+  /* CONSCIENTIZAR */
+  #conscientizar {
+    background: var(--cream);
+  }
+
+  .steps-timeline {
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .steps-timeline::before {
+    content: '';
+    position: absolute;
+    left: 60px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(180deg, var(--green-pale) 0%, var(--green) 50%, var(--orange) 100%);
+  }
+
+  .timeline-step {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+    margin-bottom: 2.5rem;
+    opacity: 0;
+    transform: translateX(-20px);
+    transition: all 0.5s;
+  }
+
+  .timeline-step.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .t-num {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Fraunces', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--green);
+    flex-shrink: 0;
+    box-shadow: 0 8px 24px rgba(45,106,79,0.15);
+    transition: all 0.3s;
+  }
+
+  .timeline-step:hover .t-num {
+    background: var(--green);
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .t-content {
+    flex: 1;
+    background: white;
+    border-radius: 20px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    margin-top: 2rem;
+  }
+
+  .t-content h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+
+  .t-content p { font-size: 0.9rem; color: #666; line-height: 1.6; }
+
+  /* ODS */
+  #ods {
+    background: var(--dark);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #ods .section-tag { color: var(--yellow); }
+  #ods .section-title { color: white; }
+  #ods .section-intro { color: rgba(255,255,255,0.65); }
+
+  .ods-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .ods-card {
+    border-radius: 24px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s;
+  }
+
+  .ods-card:hover { transform: scale(1.03); }
+
+  .ods-card.ods1 { background: linear-gradient(135deg, #C0392B 0%, #E5243B 100%); }
+  .ods-card.ods2 { background: linear-gradient(135deg, #B8860B 0%, #DDA63A 100%); }
+  .ods-card.ods12 { background: linear-gradient(135deg, #8B6914 0%, #BF8B2E 100%); }
+
+  .ods-card::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+
+  .ods-num {
+    font-family: 'Fraunces', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    opacity: 0.25;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .ods-label {
+    font-size: 0.72rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    opacity: 0.8;
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .ods-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .ods-card p { font-size: 0.88rem; opacity: 0.85; line-height: 1.6; }
+
+  .ods-actions {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .ods-action-item {
+    background: rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .ods-action-item::before {
+    content: '→';
+    font-weight: bold;
+    opacity: 0.8;
+  }
+
+  /* ESCOLA ENGAJA */
+  #engajamento {
+    background: white;
+  }
+
+  .program-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .program-card {
+    background: var(--cream);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 2px solid transparent;
+    transition: all 0.3s;
+    position: relative;
+  }
+
+  .program-card:hover {
+    border-color: var(--green);
+    background: white;
+    box-shadow: 0 12px 40px rgba(45,106,79,0.12);
+    transform: translateY(-4px);
+  }
+
+  .prog-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 1rem;
+  }
+
+  .program-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+  }
+
+  .program-card p { font-size: 0.88rem; color: #666; line-height: 1.6; }
+
+  .prog-tag {
+    display: inline-block;
+    margin-top: 1rem;
+    background: var(--green-pale);
+    color: var(--green);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+  }
+
+  /* CALL TO ACTION */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green) 0%, #1e5038 60%, var(--dark) 100%);
+    padding: 8rem 4rem;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-section::before {
+    content: '🌱';
+    position: absolute;
+    font-size: 20rem;
+    opacity: 0.04;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cta-section h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .cta-section h2 em { font-style: italic; color: var(--green-light); }
+  .cta-section p { font-size: 1.1rem; opacity: 0.75; max-width: 540px; margin: 0 auto 3rem; line-height: 1.7; }
+
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  .btn-white {
+    background: white;
+    color: var(--green);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  }
+
+  .btn-white:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 36px rgba(0,0,0,0.3);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    padding: 1rem 2.5rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s;
+  }
+
+  .btn-ghost:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* FOOTER */
+  footer {
+    background: var(--dark);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.85rem;
+  }
+
+  footer strong { color: var(--green-light); }
+
+  /* COUNTER ANIMATION */
+  .count-up { display: inline-block; }
+
+  /* SCROLL ANIMATION */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* MOBILE */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 5rem 2rem 3rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 2rem; }
+    .stats-grid, .ods-grid, .program-cards { grid-template-columns: 1fr; }
+    .content-grid { grid-template-columns: 1fr; }
+    .action-cards { grid-template-columns: 1fr; }
+    .steps-timeline::before { left: 40px; }
+    .t-num { width: 80px; height: 80px; font-size: 1.5rem; }
+    .cta-section { padding: 5rem 2rem; }
+  }
+
+  /* PROGRESS BAR */
+  .progress-bar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green), var(--orange));
+    z-index: 200;
+    transition: width 0.1s;
+  }
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="nav-logo">Prato<span>Cheio</span></div>
+  <ul>
+    <li><a href="#problema">O Problema</a></li>
+    <li><a href="#desperdicio">Desperdício</a></li>
+    <li><a href="#familias">Famílias</a></li>
+    <li><a href="#conscientizar">Conscientizar</a></li>
+    <li><a href="#ods">ODS</a></li>
+    <li><a href="#engajamento">Engajamento</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <span class="hero-tag">Projeto Social Escolar</span>
+    <h1>Da escola<br>para a <em>mesa</em><br>de todos</h1>
+    <p>Unindo combate ao desperdício alimentar nas escolas com a luta contra a fome nas comunidades — porque o alimento que sobra no prato pode mudar uma vida.</p>
+    <div class="hero-cta">
+      <a href="#problema" class="btn btn-primary">Conhecer o Projeto →</a>
+      <a href="#ods" class="btn btn-outline">Ver ODS</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-circle">🥦</div>
+    <div class="stat-card">
+      <span class="num" data-target="30">0</span><span class="num">%</span>
+      <span class="label">dos alimentos produzidos<br>no mundo são desperdiçados</span>
+    </div>
+    <div class="stat-card">
+      <span class="num" data-target="33">0</span><span class="num">M</span>
+      <span class="label">de brasileiros em situação<br>de insegurança alimentar</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema">
+  <span class="section-tag">O Cenário</span>
+  <h2 class="section-title" style="font-family:'Fraunces',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:900;color:white;line-height:1.1;margin-bottom:1rem;">O paradoxo da <em style="font-style:italic;color:var(--green-light);">fome</em><br>e do desperdício</h2>
+  <p class="section-intro">Enquanto toneladas de alimentos são descartadas todos os dias, milhões de pessoas passam fome. As escolas podem ser o elo transformador dessa realidade.</p>
+  <div class="stats-grid reveal">
+    <div class="stat-box">
+      <span class="big-num" data-target="46">0</span>
+      <p><strong>Kg por aluno/ano</strong> são desperdiçados em média nas escolas públicas brasileiras. Um número que precisa mudar urgentemente.</p>
+    </div>
+    <div class="stat-box">
+      <span class="big-num" data-target="58">0</span>
+      <p><strong>Milhões de toneladas</strong> de alimentos são desperdiçadas anualmente no Brasil, do campo à mesa do consumidor.</p>
+    </div>
+    <div class="stat-box">
+      <span class="big-num" data-target="125">0</span>
+      <p><strong>Milhões de refeições</strong> poderiam ser servidas se reduzíssemos apenas 10% do desperdício nas escolas públicas do país.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DESPERDICIO -->
+<section id="desperdicio">
+  <div class="content-grid">
+    <div>
+      <span class="section-tag">O Desperdício na Escola</span>
+      <h2 class="section-title">Pode acabar?<br><em>Sim, pode.</em></h2>
+      <p class="section-intro">Com ações concretas e mudanças culturais, escolas podem reduzir o desperdício em até 70%. Veja como isso é possível:</p>
+      <div class="card-list">
+        <div class="card-item reveal">
+          <div class="card-icon green">📊</div>
+          <div>
+            <h3>Monitoramento do Desperdício</h3>
+            <p>Pesar e registrar o lixo alimentar diário cria consciência e dados para ações. Projetos com "balanças do desperdício" reduziram o descarte em 40% em 3 meses.</p>
+          </div>
+        </div>
+        <div class="card-item reveal">
+          <div class="card-icon orange">🧑‍🍳</div>
+          <div>
+            <h3>Cardápio Participativo</h3>
+            <p>Envolver alunos na escolha dos pratos aumenta a aceitação e reduz rejeição. Cozinha pedagógica: alunos que cozinham, não desperdiçam.</p>
+          </div>
+        </div>
+        <div class="card-item reveal">
+          <div class="card-icon yellow">🌱</div>
+          <div>
+            <h3>Horta Escolar</h3>
+            <p>Cultivar alimentos cria vínculo emocional com a comida. Alunos que plantam valorizam o alimento e desperdiçam menos no prato.</p>
+          </div>
+        </div>
+        <div class="card-item reveal">
+          <div class="card-icon green">♻️</div>
+          <div>
+            <h3>Compostagem Educativa</h3>
+            <p>Transformar resíduos em adubo fecha o ciclo. Os restos que ainda existem viram recurso para a horta, eliminando 100% do descarte.</p>
+          </div>
+        </div>
+        <div class="card-item reveal">
+          <div class="card-icon orange">📦</div>
+          <div>
+            <h3>Banco de Alimentos Escolar</h3>
+            <p>Excedentes não consumidos podem ser redistribuídos para famílias cadastradas no mesmo dia, com controle e dignidade.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="infographic">
+        <h3>🔄 O Ciclo do Prato Cheio</h3>
+        <div class="pipeline">
+          <div class="pipe-step">
+            <div class="pipe-dot">🍽️</div>
+            <div>
+              <strong>Merenda preparada</strong>
+              <p>Cardápio planejado com nutricionistas e votado pelos alunos</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot">⚖️</div>
+            <div>
+              <strong>Monitoramento</strong>
+              <p>Pesagem do desperdício em tempo real, com metas semanais</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot">📦</div>
+            <div>
+              <strong>Redistribuição</strong>
+              <p>Excedente embalado e entregue a famílias cadastradas ainda no dia</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot">🌱</div>
+            <div>
+              <strong>Compostagem</strong>
+              <p>Resíduos orgânicos viram adubo para a horta escolar</p>
+            </div>
+          </div>
+          <div class="pipe-step">
+            <div class="pipe-dot">🥗</div>
+            <div>
+              <strong>Horta abastece a cozinha</strong>
+              <p>Ciclo fecha: escola produz, serve, distribui e aduza com dignidade</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAMILIAS -->
+<section id="familias">
+  <span class="section-tag">Impacto Social</span>
+  <h2 class="section-title">Como <em>ajudar</em> as<br>famílias necessitadas</h2>
+  <p class="section-intro">A escola é mais que um espaço de aprendizado — é um centro comunitário que pode alimentar, literalmente, a comunidade ao redor.</p>
+  <div class="action-cards reveal">
+    <div class="action-card c1" data-emoji="📦">
+      <span class="emoji">📦</span>
+      <h3>Banco de Alimentos Comunitário</h3>
+      <p>Criar um espaço na escola para receber doações de alimentos e redistribuir para famílias cadastradas. Parcerias com supermercados e feiras livres ampliam o alcance.</p>
+    </div>
+    <div class="action-card c2" data-emoji="🤝">
+      <span class="emoji">🤝</span>
+      <h3>Rede de Distribuição Solidária</h3>
+      <p>Mapear as famílias em vulnerabilidade na comunidade escolar. Alunos e professores organizam rotas de entrega dos excedentes da cozinha escolar.</p>
+    </div>
+    <div class="action-card c3" data-emoji="👩‍🏫">
+      <span class="emoji">👩‍🏫</span>
+      <h3>Oficinas de Aproveitamento Integral</h3>
+      <p>Ensinar as famílias a usar talos, cascas e sementes. Receitas nutritivas e econômicas que esticam o orçamento e eliminam o desperdício em casa.</p>
+    </div>
+    <div class="action-card c4" data-emoji="🌿">
+      <span class="emoji">🌿</span>
+      <h3>Hortas Familiares e Comunitárias</h3>
+      <p>Capacitar famílias para criar pequenas hortas em casa ou em espaços coletivos. A escola fornece mudas e orientação técnica gratuita.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONSCIENTIZAR -->
+<section id="conscientizar">
+  <span class="section-tag">Educação & Cultura</span>
+  <h2 class="section-title">Como <em>conscientizar</em><br>a comunidade</h2>
+  <p class="section-intro">Mudança de comportamento começa com informação, emoção e repetição. Estas são as etapas para transformar cultura alimentar na comunidade:</p>
+  <div class="steps-timeline">
+    <div class="timeline-step">
+      <div class="t-num">01</div>
+      <div class="t-content">
+        <h3>🎭 Campanha de Impacto Emocional</h3>
+        <p>Apresentações teatrais, vídeos e exposições mostrando o contraste entre o desperdício e a fome. Conteúdo criado pelos próprios alunos tem mais alcance e autenticidade.</p>
+      </div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-num">02</div>
+      <div class="t-content">
+        <h3>📱 Mobilização Digital</h3>
+        <p>Criação de perfis nas redes sociais com dicas diárias de aproveitamento, desafios "Prato Limpo" com alunos, e divulgação de dados do desperdício local.</p>
+      </div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-num">03</div>
+      <div class="t-content">
+        <h3>📅 Feira de Alimentação Consciente</h3>
+        <p>Evento trimestral aberto à comunidade com stands de receitas sustentáveis, demonstrações de compostagem, exposição de dados e premiação de turmas campeãs.</p>
+      </div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-num">04</div>
+      <div class="t-content">
+        <h3>🏫 Multiplicadores de Conhecimento</h3>
+        <p>Alunos treinados como "Embaixadores do Prato Cheio" visitam outras escolas e espaços comunitários para replicar o projeto e ampliar o impacto.</p>
+      </div>
+    </div>
+    <div class="timeline-step">
+      <div class="t-num">05</div>
+      <div class="t-content">
+        <h3>📊 Relatório de Impacto Transparente</h3>
+        <p>Publicação mensal dos resultados: kg de alimentos salvos, famílias atendidas, toneladas de CO₂ não emitidas. A transparência engaja e motiva a comunidade a fazer mais.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ODS -->
+<section id="ods">
+  <span class="section-tag">Agenda 2030 — ONU</span>
+  <h2 class="section-title" style="color:white;">Alinhamento com os <em style="color:var(--yellow)">ODS</em></h2>
+  <p class="section-intro">O Projeto Prato Cheio está diretamente alinhado com 3 Objetivos de Desenvolvimento Sustentável da ONU, contribuindo para a Agenda 2030.</p>
+  <div class="ods-grid reveal">
+    <div class="ods-card ods1">
+      <span class="ods-num">1</span>
+      <span class="ods-label">ODS 1</span>
+      <h3>Erradicação da Pobreza</h3>
+      <p>Garantir que nenhuma família na comunidade escolar durma com fome. A redistribuição de alimentos combate a pobreza em sua dimensão mais fundamental.</p>
+      <div class="ods-actions">
+        <div class="ods-action-item">Banco de alimentos comunitário</div>
+        <div class="ods-action-item">Kits alimentares mensais</div>
+        <div class="ods-action-item">Oficinas de renda com alimentação</div>
+      </div>
+    </div>
+    <div class="ods-card ods2">
+      <span class="ods-num">2</span>
+      <span class="ods-label">ODS 2</span>
+      <h3>Fome Zero e Agricultura Sustentável</h3>
+      <p>Unir o combate à fome com práticas agrícolas sustentáveis por meio de hortas escolares, compostagem e educação alimentar para toda a comunidade.</p>
+      <div class="ods-actions">
+        <div class="ods-action-item">Horta escolar orgânica</div>
+        <div class="ods-action-item">Distribuição de excedentes</div>
+        <div class="ods-action-item">Segurança alimentar local</div>
+      </div>
+    </div>
+    <div class="ods-card ods12">
+      <span class="ods-num">12</span>
+      <span class="ods-label">ODS 12</span>
+      <h3>Consumo e Produção Responsáveis</h3>
+      <p>Reduzir o desperdício alimentar nas escolas, formando cidadãos conscientes que levam hábitos sustentáveis para dentro de casa e para suas futuras profissões.</p>
+      <div class="ods-actions">
+        <div class="ods-action-item">Meta: -50% desperdício/ano</div>
+        <div class="ods-action-item">Educação para consumo</div>
+        <div class="ods-action-item">Compostagem e economia circular</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ENGAJAMENTO -->
+<section id="engajamento">
+  <span class="section-tag">Escola em Ação</span>
+  <h2 class="section-title">Como a escola pode<br><em>engajar</em> nos ODS</h2>
+  <p class="section-intro">A escola não é apenas um local de transmissão de conteúdo — é uma agente de transformação social. Conheça os programas práticos de engajamento:</p>
+  <div class="program-cards reveal">
+    <div class="program-card">
+      <span class="prog-icon">📚</span>
+      <h3>Currículo Integrado ODS</h3>
+      <p>Inserir os ODS em todas as disciplinas. Matemática calcula o desperdício, ciências estuda a compostagem, português produz campanhas de conscientização.</p>
+      <span class="prog-tag">Ensino Fundamental e Médio</span>
+    </div>
+    <div class="program-card">
+      <span class="prog-icon">🏆</span>
+      <h3>Gincana da Sustentabilidade</h3>
+      <p>Competição semanal entre turmas pelo menor índice de desperdício. Rankings visíveis, premiação com atividades especiais e reconhecimento público.</p>
+      <span class="prog-tag">Todas as turmas</span>
+    </div>
+    <div class="program-card">
+      <span class="prog-icon">🌍</span>
+      <h3>Comitê Estudantil ODS</h3>
+      <p>Grupo de alunos líderes responsável por monitorar e propor ações ligadas aos ODS. Autonomia real para criar projetos e apresentar resultados à direção.</p>
+      <span class="prog-tag">Ensino Médio</span>
+    </div>
+    <div class="program-card">
+      <span class="prog-icon">👨‍👩‍👧</span>
+      <h3>Escola de Pais Sustentável</h3>
+      <p>Reuniões bimestrais com famílias abordando alimentação saudável, aproveitamento integral e redução de desperdício em casa. O projeto que vai além dos muros.</p>
+      <span class="prog-tag">Comunidade escolar</span>
+    </div>
+    <div class="program-card">
+      <span class="prog-icon">🤝</span>
+      <h3>Parcerias com ONGs e Poder Público</h3>
+      <p>Articular com Banco de Alimentos, Secretaria de Educação e ONGS locais para ampliar escala, financiamento e impacto do projeto.</p>
+      <span class="prog-tag">Gestão Escolar</span>
+    </div>
+    <div class="program-card">
+      <span class="prog-icon">📈</span>
+      <h3>Mural de Impacto em Tempo Real</h3>
+      <p>Painel visual na entrada da escola mostrando os resultados semanais: alimentos salvos, famílias atendidas, CO₂ evitado. Dados que inspiram ação.</p>
+      <span class="prog-tag">Espaço físico + digital</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Juntos podemos<br>garantir um <em>prato cheio</em><br>para todos</h2>
+  <p>Cada escola que adota o projeto transforma não só seus alunos, mas toda a comunidade ao redor. O futuro sustentável começa na cozinha escolar.</p>
+  <div class="cta-btns">
+    <a href="#problema" class="btn-white">Começar na sua escola</a>
+    <a href="#ods" class="btn-ghost">Ver os ODS</a>
+  </div>
+</div>
+
+<footer>
+  <p><strong>Projeto Prato Cheio</strong> — Escola Sem Desperdício, Comunidade Sem Fome</p>
+  <p style="margin-top:0.5rem">Alinhado aos ODS 1, 2 e 12 da Agenda 2030 da ONU · Projeto Social Educacional</p>
+</footer>
+
+<script>
+// Progress bar
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const pct = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+
+// Intersection observer for reveal animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal, .timeline-step').forEach(el => observer.observe(el));
+
+// Counter animation
+function animateCounter(el, target, suffix = '') {
+  let current = 0;
+  const step = target / 60;
+  const timer = setInterval(() => {
+    current += step;
+    if (current >= target) {
+      current = target;
+      clearInterval(timer);
+    }
+    el.textContent = Math.floor(current);
+  }, 25);
+}
+
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target));
+      });
+      entry.target.querySelectorAll('.big-num[data-target]').forEach(el => {
+        animateCounter(el, parseInt(el.dataset.target));
+      });
+      counterObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.hero-visual, .stats-grid').forEach(el => counterObserver.observe(el));
+
+// Add data-target to big nums
+document.querySelectorAll('.stat-box .big-num').forEach((el, i) => {
+  const targets = [46, 58, 125];
+  el.setAttribute('data-target', targets[i]);
+});
+</script>
+</body>
+</html>
